@@ -1,0 +1,6 @@
+{
+  "name": "École Free",
+  "description": "Gestion des paiements de scolarité pour les écoles privées de N’Djaména, Tchad. Suivi des tranches, reçus PDF, relances WhatsApp et mode hors ligne.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
