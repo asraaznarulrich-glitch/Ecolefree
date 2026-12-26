@@ -12,6 +12,12 @@ import { createApiRouter } from './backend/app.ts';
 const PORT = Number.parseInt(process.env.PORT || '3000', 10);
 const isProduction = process.env.NODE_ENV === 'production';
 
+// En production, un secret éphémère invaliderait toutes les sessions au redémarrage.
+// Refuser le démarrage plutôt que de signer les sessions avec une clé aléatoire non persistante.
+if (isProduction && (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 64)) {
+  throw new Error('SESSION_SECRET doit être défini avec au moins 64 caractères en production.');
+}
+
 async function bootstrap() {
   const app = express();
   app.set('trust proxy', 1);
