@@ -554,6 +554,7 @@ export function createApiRouter(): express.Router {
     }
 
     const normalized = normalizeIdentifier(parsed.data.identifier);
+    const db = getDb();
     let userId = 0;
     try {
       userId = runInTransaction(() => {
@@ -1269,16 +1270,6 @@ export function createApiRouter(): express.Router {
       res.status(404).json({ error: 'Student not found.' });
       return;
     }
-    if (parsed.data.installmentId) {
-      const inst = db
-        .prepare('SELECT id FROM installments WHERE id = ? AND school_id = ? AND class_id = ?')
-        .get(parsed.data.installmentId, schoolId, student.classId);
-      if (!inst) {
-        res.status(400).json({ error: 'Selected installment does not belong to this student class.' });
-        return;
-      }
-    }
-
     const payments = allPayments
       .filter((p) => p.student_id === studentId)
       .map((p) => ({
@@ -1645,6 +1636,16 @@ export function createApiRouter(): express.Router {
     if (!student) {
       res.status(404).json({ error: 'Student not found.' });
       return;
+    }
+
+    if (parsed.data.installmentId) {
+      const installment = db
+        .prepare('SELECT id FROM installments WHERE id = ? AND school_id = ? AND class_id = ?')
+        .get(parsed.data.installmentId, schoolId, student.classId);
+      if (!installment) {
+        res.status(400).json({ error: 'Selected installment does not belong to this student class.' });
+        return;
+      }
     }
 
     if (
