@@ -47,19 +47,19 @@ Le serveur Express sert l'API sous `/api` et l'application frontend. Le dépôt 
 ## Prérequis
 
 - Node.js **22.13.0 ou supérieur**.
-- npm.
+- Bun (version récente).
 
 Vérifier la version :
 
 ```bash
 node --version
-npm --version
+bun --version
 ```
 
 ## Installation locale
 
 ```bash
-npm install
+bun install --frozen-lockfile
 cp .env.example .env
 ```
 
@@ -75,7 +75,7 @@ Ne jamais committer le fichier `.env`, les bases de données, les sauvegardes ou
 ## Développement
 
 ```bash
-npm run dev
+bun run dev
 ``
 
 L'application est disponible sur [http://localhost:3000](http://localhost:3000).
@@ -83,15 +83,15 @@ L'application est disponible sur [http://localhost:3000](http://localhost:3000).
 ## Tests et compilation
 
 ```bash
-npm test
-npm run lint
-npm run build
+bun run test
+bun run lint
+bun run build
 ``
 
 Lancer ensuite le serveur compilé :
 
 ```bash
-NODE_ENV=production npm start
+NODE_ENV=production bun run start
 ``
 
 Le serveur écoute sur le port défini par `PORT` (3000 par défaut). Le stockage SQLite doit être situé sur un volume persistant en production.
